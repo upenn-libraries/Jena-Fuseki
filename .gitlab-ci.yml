@@ -13,6 +13,8 @@ include:
         ${CI_COMMIT_SHORT_SHA}-${CI_PIPELINE_ID}
       needs_build:
         - secret_detection
+      platforms: '["linux/amd64", "linux/arm64"]'
+      timeout_build: 3h
   - component: $CI_SERVER_FQDN/devops/gitlab/components/sast/trivy@~latest
     inputs:
       ci_requirements_file: ".gitlab/ci-requirements.yml"
