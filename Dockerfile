@@ -1,13 +1,13 @@
 FROM ubuntu:24.04
 
 ENV ASF_ARCHIVE="https://archive.apache.org/dist/"
-ENV ASF_MIRROR="https://www.apache.org/dyn/mirrors/mirrors.cgi?action=download&filename="
+ENV ASF_MIRROR="https://dlcdn.apache.org/"
 ENV DEBIAN_FRONTEND="noninteractive"
 ENV FUSEKI_BASE="/fuseki"
 ENV FUSEKI_HOME="/jena-fuseki"
-ENV FUSEKI_SHA512="62ac07f70c65a77fb90127635fa82f719fd5f4f10339c32702ebd664227d78f7414233d69d5b73f25b033f2fdea37b8221ea498755697eea3c1344819e4a527e"
-ENV FUSEKI_VERSION="3.14.0"
-ENV JRE_PACKAGE="openjdk-11-jre"
+ENV FUSEKI_SHA512="ffa1b2253e956f31f08af0dbd5f1f714b50dd4d1a44a2c8a15f559af74e6eefa76c2a338e95d9ca6f4e915db34838eea6ac6d586ddf5f4ee45b6eb5ade38d2ea"
+ENV FUSEKI_VERSION="6.4.0"
+ENV JRE_PACKAGE="openjdk-21-jre"
 ENV LANG="C.UTF-8"
 ENV YASR_VERSION="2.6.5"
 
