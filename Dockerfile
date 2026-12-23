@@ -53,10 +53,10 @@ RUN rm -rf fuseki.war && \
     mv dataset.html webapp && \
     chmod 755 fuseki-server
 
-# Test the install by testing it's ping resource. 20s sleep because Docker Hub.
+# Test the install by testing its ping resource. Retry for up to 3 minutes rather than
+# sleeping a fixed time: the arm64 build runs under QEMU, where the JVM is slow to start.
 RUN ./fuseki-server & \
-    sleep 20 && \
-    curl -sS --fail 'http://localhost:3030/$/ping'
+    curl -sS --fail --retry 90 --retry-delay 2 --retry-all-errors 'http://localhost:3030/$/ping'
 
 # Create a fuseki user and group
 RUN addgroup --system fuseki && \
